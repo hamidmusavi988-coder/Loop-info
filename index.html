@@ -489,17 +489,17 @@ function show(name,focusTab){
 function fromHash(){var h=(location.hash||"").replace("#","");show(TABS.indexOf(h)>=0?h:"home")}
 window.addEventListener("hashchange",fromHash);
 document.addEventListener("click",function(e){
-  var a=e.target.closest&&e.target.closest("[data-go],[data-tab]");
+  var a=e.target.closest&&e.target.closest("a[data-go],a[data-tab]");
   if(!a)return;
   var name=a.getAttribute("data-go")||a.getAttribute("data-tab");
   if(TABS.indexOf(name)<0)return;
   e.preventDefault();
   if(location.hash!=="#"+name)location.hash=name;else show(name);
 });
-/* ---- external links: navigate in this tab (target=_blank taps were silently blocked on some mobile browsers, so the buttons looked dead) ---- */
+/* ---- external links: navigate in this tab. Root cause of the dead buttons: <body data-tab> made the tab handler above match every click on the page and preventDefault it, killing every external link. That handler now only matches actual tab anchors, and this handler guarantees external navigation. ---- */
 document.addEventListener("click",function(e){
   var x=e.target.closest&&e.target.closest('a[href^="http"]');
-  if(!x||e.defaultPrevented)return;
+  if(!x||x.hasAttribute("data-go")||x.hasAttribute("data-tab"))return;
   e.preventDefault();
   window.location.href=x.href;
 });
