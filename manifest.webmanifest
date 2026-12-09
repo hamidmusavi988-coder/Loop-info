@@ -1,0 +1,27 @@
+{
+  "name": "LOOP — a fixed-supply token on TON",
+  "short_name": "LOOP",
+  "description": "LOOP is a jetton on the TON blockchain. 100 billion tokens, all minted, and the contract can never mint another. Live chart, contract details and how to swap.",
+  "id": "https://ton-loop.vercel.app/",
+  "start_url": "https://ton-loop.vercel.app/",
+  "scope": "https://ton-loop.vercel.app/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "lang": "en",
+  "background_color": "#f0efeb",
+  "theme_color": "#f0efeb",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/hamidmusavi988-coder/loop-token/main/loop.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "https://raw.githubusercontent.com/hamidmusavi988-coder/loop-token/main/loop.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
